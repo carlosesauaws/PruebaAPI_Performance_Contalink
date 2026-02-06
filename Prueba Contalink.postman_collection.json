@@ -1,0 +1,338 @@
+{
+  "info": {
+    "_postman_id": "8cc274f4-f4a4-4656-a840-3735be5007c6",
+    "name": "Prueba Contalink",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47810601",
+    "_collection_link": "https://go.postman.co/collection/47810601-8cc274f4-f4a4-4656-a840-3735be5007c6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET Factura Existente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "UXTY789@!!1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices/11488",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices",
+            "11488"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Factura inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 404 factura inexistente\", function () {\r",
+              "    pm.response.to.have.status(404);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "UXTY789@!!1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices/0088309809",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices",
+            "0088309809"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Factura BadRequest (FacturaId con mal formato)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 400\", function () {\r",
+              "    pm.response.to.have.status(400);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "UXTY789@!!1",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices/$%&00883",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices",
+            "$%&00883"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET Factura Existente Sin Token (401)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 401\", function () {\r",
+              "    pm.response.to.have.status(401);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices/00883",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices",
+            "00883"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Crear Factura",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 201\", function () {\r",
+              "    pm.response.to.have.status(201);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "UXTY789@!!1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"invoice_number\": \"A202626810\",\r\n    \"total\": 17.15,\r\n    \"invoice_date\": \"31/01/2026 10:46 PM\",\r\n    \"status\": \"Vigente\",\r\n    \"active\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST Crear Factura Error 422 (Monto negativo))",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 422\", function () {\r",
+              "    pm.response.to.have.status(422);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "UXTY789@!!1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"invoice_number\": \"ABCD123456\",\r\n    \"total\": -20.15,\r\n    \"invoice_date\": \"06/02/2026 07:46 AM\",\r\n    \"status\": \"Vigente\",\r\n    \"active\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices/",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PATCH Actualizar Estatus Factura",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"El código de estado es 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "UXTY789@!!1",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"status\": \"Vigente\",\r\n    \"active\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://candidates-api.contalink.com/V1/invoices/11488",
+          "protocol": "https",
+          "host": [
+            "candidates-api",
+            "contalink",
+            "com"
+          ],
+          "path": [
+            "V1",
+            "invoices",
+            "11488"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
